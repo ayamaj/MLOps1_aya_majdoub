@@ -25,3 +25,17 @@ Oui. Chaque modèle est enregistré dans son run MLflow et peut être rechargé 
 ### Un camarade peut-il reproduire le travail sur une autre machine ?
 
 Le code, les paramètres et les versions utilisées sont enregistrés, ce qui facilite la reproduction. Un environnement identique reste nécessaire ; Docker permettra de mieux le garantir.
+
+## TP4
+
+### Comment désigner officiellement le modèle à utiliser ?
+
+Le modèle officiel est désigné par l'alias `champion`. L'adresse stable `models:/churn-model@champion` pointe vers la version choisie dans le Registry, et l'alias peut être déplacé vers une autre version en une seule opération.
+
+### Comment une application peut-elle utiliser le modèle ?
+
+Une application peut envoyer une requête POST avec un JSON à la route `/predict` de l'API. L'API charge le modèle, valide les données, produit la prédiction et renvoie la réponse au client.
+
+### Que se passe-t-il quand on change de champion ?
+
+On déplace l'alias vers la nouvelle version puis on redémarre l'API. Le code de l'API et des applications clientes peut rester inchangé, car elles utilisent toujours l'adresse par alias.
